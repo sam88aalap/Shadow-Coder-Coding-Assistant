@@ -1,0 +1,181 @@
+/*
+ * Simple Todo App – Styles
+ * -------------------------------------------------
+ * Root variables for colors, spacing and other UI constants.
+ */
+:root {
+    /* Colors */
+    --color-primary: #2c3e50;   /* dark blue‑gray for headings */
+    --color-bg: #f5f5f5;        /* light page background */
+    --color-accent: #3498db;    /* primary action color */
+    --color-accent-dark: #2980b9; /* slightly darker accent for hover */
+    --color-text: #333333;     /* default text */
+    --color-muted: #999999;    /* muted / disabled text */
+
+    /* Spacing */
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 2rem;
+
+    /* Misc */
+    --border-radius: 4px;
+}
+
+/* ------------------------------------------------------------------
+ * Page layout – centered and responsive
+ * ------------------------------------------------------------------ */
+body {
+    margin: 0;
+    padding: var(--spacing-lg);
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+h1 {
+    margin-bottom: var(--spacing-md);
+}
+
+/* ------------------------------------------------------------------
+ * Input section (new‑task field + add button)
+ * ------------------------------------------------------------------ */
+.input-section {
+    display: flex;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+    width: 100%;
+    max-width: 500px;
+}
+
+#new-task-input {
+    flex: 1;
+    padding: var(--spacing-sm);
+    font-size: 1rem;
+    border: 1px solid var(--color-muted);
+    border-radius: var(--border-radius);
+    box-sizing: border-box;
+}
+
+#add-task-btn {
+    padding: var(--spacing-sm) var(--spacing-md);
+    background-color: var(--color-accent);
+    color: #ffffff;
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+#add-task-btn:hover {
+    background-color: var(--color-accent-dark);
+}
+
+/* ------------------------------------------------------------------
+ * Task list & items
+ * ------------------------------------------------------------------ */
+.task-list {
+    list-style: none;          /* remove default bullets */
+    padding: 0;
+    margin: 0;
+    max-width: 500px;
+    width: 100%;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--spacing-sm);
+    border: 1px solid var(--color-muted);
+    border-radius: var(--border-radius);
+    margin-bottom: var(--spacing-sm);
+    transition: background-color 0.2s ease;
+}
+
+.task-item:hover {
+    background-color: var(--color-bg);
+}
+
+/* The text part of a task – we expect a span with class .task-text */
+.task-item .task-text {
+    flex: 1;
+    margin-left: var(--spacing-sm);
+}
+
+/* ------------------------------------------------------------------
+ * Completed task visual cue
+ * ------------------------------------------------------------------ */
+.completed .task-text,
+.task-item.completed .task-text {
+    text-decoration: line-through;
+    color: var(--color-muted);
+}
+
+/* ------------------------------------------------------------------
+ * Filter buttons (All / Active / Completed)
+ * ------------------------------------------------------------------ */
+.filter-btn {
+    padding: var(--spacing-sm) var(--spacing-md);
+    background-color: #e0e0e0;
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    margin: 0 var(--spacing-sm);
+    transition: background-color 0.3s ease;
+}
+
+.filter-btn.active {
+    background-color: var(--color-accent);
+    color: #ffffff;
+}
+
+.filter-btn:hover {
+    background-color: #d5d5d5;
+}
+
+footer.footer {
+    margin-top: var(--spacing-lg);
+}
+
+/* ------------------------------------------------------------------
+ * Responsive adjustments – screens ≤ 600px
+ * ------------------------------------------------------------------ */
+@media (max-width: 600px) {
+    body {
+        padding: var(--spacing-md);
+        font-size: 0.9rem; /* slightly smaller text on small screens */
+    }
+
+    .input-section {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    #new-task-input {
+        width: 100%;
+    }
+
+    #add-task-btn {
+        width: 100%;
+        margin-top: var(--spacing-sm);
+    }
+
+    .task-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .task-item .task-text {
+        margin-left: 0;
+        margin-top: var(--spacing-sm);
+    }
+
+    .filter-btn {
+        margin: var(--spacing-sm) var(--spacing-xs, 0.25rem);
+    }
+}
